@@ -4,55 +4,245 @@
 
 <head>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>YOKAI GUESSER | 妖怪を見破れ。</title>
 
 <style>
 
-:root{color-scheme:dark;--bg:#101827;--panel:#1b293b;--panel2:#26384e;--text:#f4f7fb;--muted:#aebbd0;--accent:#f6c453;--green:#2d9d72;--red:#c45a61;--line:#35475d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#233750 0,#101827 58%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;min-height:100vh}.wrap{max-width:850px;margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.12em;font-size:1.05rem}.pill{border:1px solid #55705e;color:#a9edc8;border-radius:99px;padding:5px 11px;font-size:.75rem}.hero{text-align:center;padding:34px 10px 24px}.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.18em}.hero h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.1;margin:10px 0}.hero p{color:var(--muted);margin:10px 0}.panel{background:rgba(27,41,59,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0003}.stats{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin-bottom:16px}.stats strong{color:var(--text)}.note{font-size:.8rem;color:var(--muted);line-height:1.6}.searchrow{display:flex;gap:9px;margin:16px 0 8px}input{min-width:0;flex:1;background:#101b2a;border:1px solid #52647a;border-radius:12px;padding:14px;color:white;font:inherit;outline:none}input:focus{border-color:var(--accent)}button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#242016;font-weight:800;font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.suggestions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}.suggestions button{background:#30445d;color:#eaf1fa;padding:7px 11px;font-size:.82rem;font-weight:600}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:5px;min-width:510px}th{font-size:.72rem;color:var(--muted);font-weight:600;padding:7px 4px}td{background:#30445d;border-radius:9px;text-align:center;padding:12px 7px;font-size:.84rem;font-weight:700}td.good{background:#216c54}td.bad{background:#713d48}td.partial{background:#80652e}.history{margin-top:20px}.history h2{font-size:1rem}.result{display:none;text-align:center;margin-top:18px;padding:22px;background:#263d38;border:1px solid #397b62;border-radius:16px}.result h2{margin:0 0 8px}.result .answer{font-size:1.8rem;font-weight:900;color:#a9edc8}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}.secondary{background:#40536a;color:white}.footer{text-align:center;color:#8797ad;font-size:.72rem;margin-top:22px;line-height:1.7}.toast{min-height:1.3em;color:#ffd27a;font-size:.83rem}.how{margin-top:18px}.how summary{cursor:pointer;color:#dce6f2;font-weight:700}.how p{color:var(--muted);font-size:.84rem;line-height:1.7}.tag{display:inline-block;border:1px solid #53667d;border-radius:6px;padding:2px 7px;font-size:.7rem;color:var(--muted)}@media(max-width:540px){.wrap{padding:18px 12px 40px}.panel{padding:14px}.searchrow{flex-direction:column}.searchrow button{width:100%}.hero{padding:28px 5px 20px}}
+:root{color-scheme:dark;--bg:#101827;--panel:#1b293b;--panel2:#26384e;--text:#f4f7fb;--muted:#aebbd0;--accent:#f6c453;--green:#2d9d72;--red:#c45a61;--line:#35475d}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:radial-gradient(ellipse at top,#233750 0,#101827 58%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;min-height:100vh}
+
+.wrap{max-width:850px;margin:auto;padding:24px 16px 56px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.brand{font-weight:900;letter-spacing:.12em;font-size:1.05rem}
+
+.pill{border:1px solid #55705e;color:#a9edc8;border-radius:99px;padding:5px 11px;font-size:.75rem}
+
+.hero{text-align:center;padding:34px 10px 24px}
+
+.eyebrow{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.18em}
+
+.hero h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.1;margin:10px 0}
+
+.hero p{color:var(--muted);margin:10px 0}
+
+.panel{background:rgba(27,41,59,.94);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 18px 55px #0003}
+
+.stats{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin-bottom:16px}
+
+.stats strong{color:var(--text)}
+
+.note{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+.searchrow{display:flex;gap:9px;margin:16px 0 8px}
+
+input{min-width:0;flex:1;background:#101b2a;border:1px solid #52647a;border-radius:12px;padding:14px;color:white;font:inherit;outline:none}
+
+input:focus{border-color:var(--accent)}
+
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--accent);color:#242016;font-weight:800;font:inherit;cursor:pointer}
+
+button:disabled{opacity:.45;cursor:not-allowed}
+
+.suggestions{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 18px}
+
+.suggestions button{background:#30445d;color:#eaf1fa;padding:9px 13px;font-size:.85rem;font-weight:600}
+
+.suggestions button:hover{background:#405a78}
+
+.tablewrap{overflow-x:auto}
+
+table{width:100%;border-collapse:separate;border-spacing:5px;min-width:510px}
+
+th{font-size:.72rem;color:var(--muted);font-weight:600;padding:7px 4px}
+
+td{background:#30445d;border-radius:9px;text-align:center;padding:12px 7px;font-size:.84rem;font-weight:700}
+
+td.good{background:#216c54}
+
+td.bad{background:#713d48}
+
+td.partial{background:#80652e}
+
+.history{margin-top:20px}
+
+.history h2{font-size:1rem}
+
+.result{display:none;text-align:center;margin-top:18px;padding:22px;background:#263d38;border:1px solid #397b62;border-radius:16px}
+
+.result h2{margin:0 0 8px}
+
+.result .answer{font-size:1.8rem;font-weight:900;color:#a9edc8}
+
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.secondary{background:#40536a;color:white}
+
+.footer{text-align:center;color:#8797ad;font-size:.72rem;margin-top:22px;line-height:1.7}
+
+.toast{min-height:1.3em;color:#ffd27a;font-size:.83rem}
+
+.how{margin-top:18px}
+
+.how summary{cursor:pointer;color:#dce6f2;font-weight:700}
+
+.how p{color:var(--muted);font-size:.84rem;line-height:1.7}
+
+.tag{display:inline-block;border:1px solid #53667d;border-radius:6px;padding:2px 7px;font-size:.7rem;color:var(--muted)}
+
+@media(max-width:540px){
+
+.wrap{padding:18px 12px 40px}
+
+.panel{padding:14px}
+
+.searchrow{flex-direction:column}
+
+.searchrow button{width:100%}
+
+.hero{padding:28px 5px 20px}
+
+}
 
 </style>
 
 </head>
 
-<body><main class="wrap">
+<body>
 
-<header class="top"><div class="brand">YOKAI GUESSER</div><span class="pill">完全無料・試作版</span></header>
+<main class="wrap">
 
-<section class="hero"><div class="eyebrow">WHO IS THE YOKAI?</div><h1>妖怪を見破れ。</h1><p>ヒントを比べて、正体を推理しよう。</p></section>
+<header class="top">
 
-<section class="panel" aria-live="polite">
+<div class="brand">YOKAI GUESSER</div>
 
-<div class="stats"><span>出題範囲 <strong>初代〜妖怪ウォッチ3</strong></span><span>回答数 <strong id="count">0</strong></span></div>
+<span class="pill">完全無料・試作版</span>
 
-<p class="note">妖怪の名前を入力して回答してください。各項目の色で、答えとの一致を確認できます。</p>
+</header>
 
-<div class="searchrow"><input id="guess" list="yokai-list" placeholder="妖怪の名前を入力" autocomplete="off"><datalist id="yokai-list"></datalist><button id="submit">回答する</button></div>
+<section class="hero">
 
-<div class="toast" id="toast" role="status"></div>
+<div class="eyebrow">WHO IS THE YOKAI?</div>
 
-<div class="tablewrap"><table><thead><tr><th>回答した妖怪</th><th>種族</th><th>ランク</th><th>属性</th><th>好物</th><th>登場作品</th></tr></thead><tbody id="history"></tbody></table></div>
+<h1>妖怪を見破れ。</h1>
 
-<div class="result" id="result"><h2>正解！</h2><div class="answer" id="answer"></div><p id="score"></p><div class="actions"><button id="next">次の問題へ</button></div></div>
-
-<div class="actions"><button class="secondary" id="restart">別の問題に挑戦</button></div>
+<p>ヒントを比べて、正体を推理しよう。</p>
 
 </section>
 
-<details class="how"><summary>遊び方・試作版について</summary><p>回答した妖怪の情報と正解の情報を比較します。緑は一致、赤は不一致です。登場作品は初代・妖怪ウォッチ2・妖怪ウォッチ3の区分です。</p><p><strong>重要：</strong>これはゲームの動作確認用MVPです。現在の収録データは少数のサンプルで、全妖怪を網羅していません。好物・属性などは試作データのため、正式公開前に作品内情報と照合して修正・拡充する必要があります。公式画像・ロゴは使用していません。</p></details>
+<section class="panel" aria-live="polite">
 
-<footer class="footer">非公式のファンメイド試作。株式会社レベルファイブ等の公式企画・公認サービスではありません。<br>本試作はテキストのみで構成されています。</footer>
+<div class="stats">
+
+<span>出題範囲 <strong>初代〜妖怪ウォッチ3</strong></span>
+
+<span>回答数 <strong id="count">0</strong></span>
+
+</div>
+
+<p class="note">妖怪の名前を入力してください。入力途中でも候補が表示されます。各項目の色で答えとの一致を確認できます。</p>
+
+<div class="searchrow">
+
+<input id="guess" placeholder="妖怪の名前を入力" autocomplete="off">
+
+<button id="submit">回答する</button>
+
+</div>
+
+<div class="suggestions" id="suggestions"></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>回答した妖怪</th>
+
+<th>種族</th>
+
+<th>ランク</th>
+
+<th>属性</th>
+
+<th>好物</th>
+
+<th>登場作品</th>
+
+</tr>
+
+</thead>
+
+<tbody id="history"></tbody>
+
+</table>
+
+</div>
+
+<div class="result" id="result">
+
+<h2>正解！</h2>
+
+<div class="answer" id="answer"></div>
+
+<p id="score"></p>
+
+<div class="actions">
+
+<button id="next">次の問題へ</button>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="secondary" id="restart">別の問題に挑戦</button>
+
+</div>
+
+</section>
+
+<details class="how">
+
+<summary>遊び方・試作版について</summary>
+
+<p>回答した妖怪の情報と正解の情報を比較します。緑は一致、赤は不一致です。登場作品は初代・妖怪ウォッチ2・妖怪ウォッチ3の区分です。</p>
+
+<p><strong>重要：</strong>これはゲームの動作確認用MVPです。現在の収録データは少数のサンプルで、全妖怪を網羅していません。好物・属性などは試作データのため、正式公開前に作品内情報と照合して修正・拡充する必要があります。公式画像・ロゴは使用していません。</p>
+
+</details>
+
+<footer class="footer">
+
+非公式のファンメイド試作。株式会社レベルファイブ等の公式企画・公認サービスではありません。<br>
+
+本試作はテキストのみで構成されています。
+
+</footer>
 
 </main>
 
 <script>
 
-// 属性は妖怪が使う妖術の属性。
+// 妖怪データ
+
+// 属性は妖怪が使う妖術の属性
 
 // 使用する属性：火・水・氷・雷・風・土・吸収・回復
-
-// 未確認の属性は空欄にしている。
 
 const yokai=[
 
@@ -108,22 +298,246 @@ const yokai=[
 
 {name:'ベンケイ',tribe:'イサマシ',rank:'B',element:'氷',food:'中華',game:'初代'},
 
-{name:'からくりベンケイ',tribe:'イサマシ',rank:'B',element:'雷',food:'中華',game:'初代'},
+{name:'からくりベンケイ',tribe:'イサマシ',rank:'B',element:'雷',food:'中華',game:'初代'}
 
 ];
+
+// 妖怪の読み仮名
+
+const readings={
+
+'ジバニャン':'じばにゃん',
+
+'コマさん':'こまさん',
+
+'ウィスパー':'うぃすぱー',
+
+'USAピョン':'うさぴょん',
+
+'コマじろう':'こまじろう',
+
+'メラメライオン':'めらめらいおん',
+
+'バクロ婆':'ばくろばあ',
+
+'ツチノコ':'つちのこ',
+
+'ぶようじん坊':'ぶようじんぼう',
+
+'がらあきん坊':'がらあきんぼう',
+
+'さきがけの助':'さきがけのすけ',
+
+'ダラケ刀':'だらけがたな',
+
+'ザンバラ刀':'ざんばらがたな',
+
+'ダララだんびら':'だららだんびら',
+
+'ちからモチ':'ちからもち',
+
+'やきモチ':'やきもち',
+
+'カブトさん':'かぶとさん',
+
+'ゲンマ将軍':'げんましょうぐん',
+
+'黄泉ゲンスイ':'よみげんすい',
+
+'グラグライオン':'ぐらぐらいおん',
+
+'轟獅子':'とどろきしし',
+
+'しょうブシ':'しょうぶし',
+
+'まさむね':'まさむね',
+
+'むらまさ':'むらまさ',
+
+'くさなぎ':'くさなぎ',
+
+'ベンケイ':'べんけい',
+
+'からくりベンケイ':'からくりべんけい'
+
+};
 
 let target,guesses=[],finished=false;
 
 const $=id=>document.getElementById(id);
 
-function chooseTarget(){target=yokai[Math.floor(Math.random()*yokai.length)];guesses=[];finished=false;render();$('guess').value='';$('toast').textContent='';$('result').style.display='none';$('guess').disabled=false;$('submit').disabled=false;$('guess').focus()}
+// ひらがな・カタカナの違いをなくして検索する
 
-function render(){ $('count').textContent=guesses.length; $('history').innerHTML=guesses.map(g=>`<tr><td>${g.name}</td>${['tribe','rank','element','food','game'].map(k=>`<td class="${g[k]===target[k]?'good':'bad'}">${g[k]}</td>`).join('')}</tr>`).join(''); }
+function normalizeName(s){
 
-function submit(){if(finished)return;const name=$('guess').value.trim();if(!name){$('toast').textContent='妖怪の名前を入力してください。';return}const g=yokai.find(y=>y.name===name);if(!g){$('toast').textContent='試作版のデータにありません。別の名前を選んでください。';return}if(guesses.some(x=>x.name===g.name)){$('toast').textContent='その妖怪はすでに回答しています。';return}guesses.push(g);render();$('guess').value='';$('toast').textContent='';if(g.name===target.name){finished=true;$('answer').textContent=target.name;$('score').textContent=`${guesses.length}回で正解！`;$('result').style.display='block';$('guess').disabled=true;$('submit').disabled=true;$('next').focus()} }
+return s.toLowerCase()
 
-$('submit').addEventListener('click',submit);$('guess').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});$('restart').addEventListener('click',chooseTarget);$('next').addEventListener('click',chooseTarget);
+.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))
 
-$('yokai-list').innerHTML=yokai.map(y=>`<option value="${y.name}">`).join('');chooseTarget();
+.replace(/\s/g,'');
 
-</script></body></html>
+}
+
+// 入力に応じて候補を表示する
+
+function showSuggestions(){
+
+const input=normalizeName($('guess').value);
+
+const box=$('suggestions');
+
+if(!input){
+
+box.innerHTML='';
+
+return;
+
+}
+
+const matches=yokai.filter(y=>{
+
+const name=normalizeName(y.name);
+
+const reading=normalizeName(readings[y.name]||y.name);
+
+return name.includes(input)||reading.includes(input);
+
+}).slice(0,6);
+
+box.innerHTML=matches.map(y=>
+
+`<button type="button" data-name="${y.name}">${y.name}</button>`
+
+).join('');
+
+box.querySelectorAll('button').forEach(b=>{
+
+b.addEventListener('click',()=>{
+
+$('guess').value=b.dataset.name;
+
+box.innerHTML='';
+
+$('guess').focus();
+
+});
+
+});
+
+}
+
+// 新しい問題を選ぶ
+
+function chooseTarget(){
+
+target=yokai[Math.floor(Math.random()*yokai.length)];
+
+guesses=[];
+
+finished=false;
+
+render();
+
+$('guess').value='';
+
+$('toast').textContent='';
+
+$('suggestions').innerHTML='';
+
+$('result').style.display='none';
+
+$('guess').disabled=false;
+
+$('submit').disabled=false;
+
+$('guess').focus();
+
+}
+
+// 回答履歴を表示する
+
+function render(){
+
+$('count').textContent=guesses.length;
+
+$('history').innerHTML=guesses.map(g=>
+
+`<tr><td>${g.name}</td>${['tribe','rank','element','food','game'].map(k=>
+
+`<td class="${g[k]===target[k]?'good':'bad'}">${g[k]}</td>`
+
+).join('')}</tr>`
+
+).join('');
+
+}
+
+// 回答する
+
+function submit(){
+
+if(finished)return;
+
+const name=$('guess').value.trim();
+
+if(!name){
+
+$('toast').textContent='妖怪の名前を入力してください。';
+
+return;
+
+}
+
+const g=yokai.find(y=>y.name===name);
+
+if(!g){
+
+$('toast').textContent='候補から妖怪を選んでください。';
+
+return;
+
+}
+
+if(guesses.some(x=>x.name===g.name)){
+
+$('toast').textContent='その妖怪はすでに回答しています。';
+
+return;
+
+}
+
+guesses.push(g);
+
+render();
+
+$('guess').value='';
+
+$('suggestions').innerHTML='';
+
+$('toast').textContent='';
+
+if(g.name===target.name){
+
+finished=true;
+
+$('answer').textContent=target.name;
+
+$('score').textContent=`${guesses.length}回で正解！`;
+
+$('result').style.display='block';
+
+$('guess').disabled=true;
+
+$('submit').disabled=true;
+
+$('next').focus();
+
+}
+
+}
+
+// ボタン・入力欄の動作
+
+$('submit').addEventListener('click',submit);
+
+$('guess').addEventListener('in
