@@ -540,4 +540,42 @@ $('next').focus();
 
 $('submit').addEventListener('click',submit);
 
-$('guess').addEventListener('in
+$('guess').addEventListener('input',showSuggestions);
+
+$('guess').addEventListener('keydown',e=>{
+
+if(e.key==='Enter'){
+
+const first=$('suggestions').querySelector('button');
+
+if(first){
+
+e.preventDefault();
+
+$('guess').value=first.dataset.name;
+
+$('suggestions').innerHTML='';
+
+}else{
+
+submit();
+
+}
+
+}
+
+});
+
+$('restart').addEventListener('click',chooseTarget);
+
+$('next').addEventListener('click',chooseTarget);
+
+// ゲーム開始
+
+chooseTarget();
+
+</script>
+
+</body>
+
+</html>
