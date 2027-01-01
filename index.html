@@ -413,17 +413,15 @@ box.innerHTML=matches.map(y=>
 box.querySelectorAll('button').forEach(b=>{
 
 b.addEventListener('click',()=>{
+  const guessInput = $('guess');
 
-$('guess').value=b.dataset.name;
+  guessInput.value = b.dataset.name;
+  box.innerHTML = '';
 
-box.innerHTML='';
-
-$('guess').focus();
-
+  guessInput.removeAttribute('readonly');
+  guessInput.removeAttribute('disabled');
+  guessInput.focus();
 });
-
-});
-
 }
 
 // 新しい問題を選ぶ
